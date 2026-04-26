@@ -6707,6 +6707,15 @@ if (document.readyState === 'loading') {
     bindCanvasRail();
     bindCanvasToolbar();
     bindCanvasDrag();
+    // Open canvas view by default on load
+    const wrapper = document.querySelector('#page-5 .hifi-wrapper');
+    const canvasBtn = document.getElementById('railCanvas');
+    const replenBtn = document.querySelector('#page-5 .rail-icon[title="Replenishment"]');
+    if (wrapper && canvasBtn) {
+      wrapper.classList.add('canvas-mode');
+      canvasBtn.classList.add('active');
+      if (replenBtn) replenBtn.classList.remove('active');
+    }
   }
 
   if (document.readyState === 'loading') {
